@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heathers: The Musical — Club de Croquet</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--bg2:#16161A;--wine:#6B1420;--wine2:#8A1C2B;--tx:#F2F2F5;--mu:#A0A0AB;--serif:'Abril Fatface',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--wine2);outline-offset:3px}
+.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--tx);background:#cfe6f5;display:block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 5vw;background:rgba(10,10,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(138,28,43,.35)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.15rem}
+.links{display:flex;align-items:center;gap:22px;font-size:.95rem}
+.links a:hover{color:var(--wine2)}
+.soc{display:flex;gap:12px}
+.soc a{width:36px;height:36px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:var(--wine);border-color:var(--wine2)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:700px){.links .l{display:none}.brand span{display:none}}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:60px 6vw;background:radial-gradient(ellipse at 50% 30%,rgba(107,20,32,.55),transparent 62%),var(--bg)}
+.hero .logo{width:96px;height:96px;margin:0 auto 14px}
+.pres{color:var(--mu);font-size:1.05rem;margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,10vw,7.5rem);line-height:.95;margin:0;text-shadow:0 0 50px rgba(138,28,43,.6)}
+.stamp{display:inline-block;margin:28px 0;padding:8px 22px;border:2px solid var(--wine2);background:var(--wine);transform:rotate(-3deg);font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.btn{display:inline-block;padding:12px 28px;border:1px solid var(--wine2);border-radius:40px;transition:.25s;font-weight:500}
+.btn:hover{background:var(--wine2)}
+section{padding:90px 5vw}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.4rem);margin:0 0 10px;text-align:center}
+.sub{text-align:center;color:var(--mu);max-width:560px;margin:0 auto 48px}
+#elenco{background:var(--bg2);overflow:hidden}
+#staff{overflow:hidden}
+.car{position:relative;max-width:1100px;margin:0 auto}
+.view{overflow:hidden;padding:30px 0;touch-action:pan-y}
+.track{display:flex;transition:transform .55s cubic-bezier(.22,.8,.3,1)}
+.card{flex:0 0 300px;margin:0 14px;background:var(--bg);border:1px solid #2a2a30;border-radius:14px;padding:16px;transform:scale(.82);opacity:.45;transition:.55s cubic-bezier(.22,.8,.3,1);cursor:pointer}
+.card.on{transform:scale(1.05);opacity:1;border-color:var(--wine2);box-shadow:0 0 38px rgba(138,28,43,.55)}
+.ph{position:relative;aspect-ratio:3/4;border-radius:8px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#18181c 0 8px,#1e1e23 8px 16px)}
+.ph svg{width:64px;fill:none;stroke:#555;stroke-width:1.5}
+.soon{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--wine);padding:3px 14px;font-size:.72rem;letter-spacing:.12em;font-weight:700;white-space:nowrap}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:16px 0 6px}
+.card p{margin:0;color:var(--mu);font-size:.9rem}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--wine2);background:rgba(10,10,12,.85);color:var(--tx);font-size:1.4rem;cursor:pointer}
+.arr:hover{background:var(--wine2)}
+.prev{left:0}.next{right:0}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#444;transition:.3s}
+.dots i.on{background:var(--wine2);transform:scale(1.4)}
+.feed{max-width:960px;margin:0 auto}
+.prof{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--bg2);border:1px solid #2a2a30;border-radius:14px;padding:20px;margin-bottom:22px}
+.prof .logo{width:64px;height:64px}
+.prof b{display:block;font-size:1.1rem}
+.prof small{color:var(--mu)}
+.prof .go{margin-left:auto;display:flex;gap:10px}
+.confirm{margin:0 0 22px;padding:14px 18px;border-left:3px solid var(--wine2);background:rgba(107,20,32,.18)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.post{position:relative;background:var(--bg2);border:1px solid #2a2a30;border-radius:12px;overflow:hidden;min-height:300px}
+.post .img{height:190px;background:linear-gradient(135deg,#222,#111)}
+.post .bar{display:flex;gap:16px;padding:12px 16px;color:var(--mu)}
+.post .bar svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.post .ln{height:8px;margin:0 16px 8px;background:#26262c;border-radius:4px}
+.lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;background:rgba(10,10,12,.82);backdrop-filter:blur(5px);font-size:.9rem}
+.lock b{display:block;color:var(--tx);letter-spacing:.14em;margin-bottom:6px}
+.lock span{color:var(--mu)}
+#sede{background:var(--bg2)}
+.venue{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
+@media(max-width:760px){.venue{grid-template-columns:1fr}}
+.venue h2{text-align:left}
+.badge{display:inline-block;padding:10px 26px;background:var(--wine);border:2px solid var(--wine2);font-family:var(--serif);font-size:1.5rem;margin:10px 0 16px}
+.venue p{color:var(--mu)}
+.map{position:relative;aspect-ratio:4/3;border-radius:14px;border:1px solid #333;overflow:hidden;background:
+linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px,
+linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px,
+radial-gradient(circle at 50% 45%,rgba(138,28,43,.4),transparent 55%),#1b1b20;display:grid;place-items:center}
+.map::before,.map::after{content:"";position:absolute;background:#2b2b32}
+.map::before{width:130%;height:14px;transform:rotate(-24deg);top:35%}
+.map::after{width:12px;height:130%;transform:rotate(18deg);left:62%}
+.pin{position:relative;z-index:2;text-align:center}
+.pin svg{width:58px;fill:var(--wine2);stroke:var(--tx);stroke-width:1.2;filter:drop-shadow(0 0 14px var(--wine2));animation:b 2.2s ease-in-out infinite}
+@keyframes b{50%{transform:translateY(-8px)}}
+.pin p{margin:6px 0 0;padding:10px 16px;background:rgba(10,10,12,.88);border:1px solid var(--wine2);border-radius:8px;font-size:.85rem;max-width:260px;color:var(--tx)}
+footer{background:#000;text-align:center;padding:50px 5vw calc(40px + env(safe-area-inset-bottom,0px))}
+footer .logo{width:72px;height:72px;margin:0 auto 14px}
+footer h4{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0}
+footer p{color:var(--mu);margin:8px 0 18px}
+footer .soc{justify-content:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top"><img class="logo" src="logo-club-croquet.png" alt="Logo Club de Croquet"><span>Club de Croquet</span></a>
+  <div class="links">
+    <a class="l" href="#elenco">Elenco</a><a class="l" href="#avances">Avances</a><a class="l" href="#sede">Ubicación</a><a class="l" href="#staff">Staff</a>
+    <div class="soc" data-soc></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <img class="logo" src="logo-club-croquet.png" alt="Logo Club de Croquet">
+    <p class="pres">Club de Croquet presenta:</p>
+    <h1>HEATHERS:<br>THE MUSICAL</h1>
+    <div class="stamp">ESTRENO: VERANO 2028</div><br>
+    <a class="btn" href="#elenco">Conoce al elenco</a>
+  </div>
+</header>
+
+<section id="elenco">
+  <h2>El elenco</h2>
+  <p class="sub">Los rostros detrás de Westerburg High se revelarán muy pronto.</p>
+  <div class="car">
+    <button class="arr prev" aria-label="Anterior">‹</button>
+    <div class="view"><div class="track" id="track"></div></div>
+    <button class="arr next" aria-label="Siguiente">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section id="avances">
+  <h2>Avances de la producción</h2>
+  <p class="sub">Sigue el proceso desde el primer ensayo.</p>
+  <div class="feed">
+    <div class="prof">
+      <img class="logo" src="logo-club-croquet.png" alt="Logo Club de Croquet">
+      <div><b>@club.de.croquet</b><small>Heathers: The Musical</small></div>
+      <div class="go soc" data-soc></div>
+    </div>
+    <p class="confirm">Estreno confirmado: Verano de 2028.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section id="sede">
+  <div class="venue">
+    <div>
+      <h2>Sede del Evento</h2>
+      <div class="badge">PRÓXIMAMENTE</div>
+      <p>Estamos eligiendo el teatro donde Westerburg High cobrará vida.</p>
+    </div>
+    <div class="map" role="img" aria-label="Mapa estilizado, ubicación por confirmar">
+      <div class="pin">
+        <svg viewBox="0 0 24 32"><path d="M12 1C6 1 2 5.5 2 11c0 7.500 10 20 10 20s10-12.500 10-20C22 5.500 18 1 12 1z"/><circle cx="12" cy="11" r="3.500" fill="#0A0A0C" stroke="none"/></svg>
+        <p>Ubicación por confirmar — Próximamente revelaremos el teatro sede</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <h2>El staff</h2>
+  <p class="sub">El equipo que trabaja detrás del escenario se revelará muy pronto.</p>
+  <div class="car" id="staffCar">
+    <button class="arr prev" aria-label="Anterior">‹</button>
+    <div class="view"><div class="track"></div></div>
+    <button class="arr next" aria-label="Siguiente">›</button>
+    <div class="dots"></div>
+  </div>
+</section>
+
+<footer>
+  <img class="logo" src="logo-club-croquet.png" alt="Logo Club de Croquet">
+  <h4>Heathers: The Musical</h4>
+  <p>Una producción de Club de Croquet • Verano 2028</p>
+  <div class="soc" data-soc></div>
+</footer>
+
+<script>
+const IG='https://www.instagram.com/club.de.croquet/',TT='https://www.tiktok.com/@club.de.croquet';
+const igSvg='<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 5.500a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>';
+const ttSvg='<svg viewBox="0 0 24 24"><path d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2-2.700V9.200a6 6 0 1 0 5.200 5.900V8.800a7.500 7.500 0 0 0 4.400 1.400V7a4.400 4.400 0 0 1-4.400-5z"/></svg>';
+document.querySelectorAll('[data-soc]').forEach(e=>e.innerHTML=
+ `<a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igSvg}</a><a href="${TT}" target="_blank" rel="noopener" aria-label="TikTok">${ttSvg}</a>`);
+document.querySelectorAll('.logo').forEach(i=>i.onerror=()=>{i.removeAttribute('src');i.style.background='radial-gradient(circle at 35% 40%,#c0242f 0 14%,transparent 15%),radial-gradient(circle at 65% 60%,#2a4fa8 0 14%,transparent 15%),#cfe6f5'});
+
+const cast=[
+["Veronica Sawyer","Inteligente y sarcástica, busca sobrevivir a la preparatoria Westerburg sin perder su alma al unirse al grupo más popular."],
+["Jason “J.D.” Dean","El chico nuevo, misterioso y encantador, con un pasado oscuro y una visión peligrosa sobre cómo arreglar el mundo."],
+["Heather Chandler","La abeja reina indiscutible. Cruel, carismática y poderosa; viste de rojo y dicta quién vive y quién muere socialmente."],
+["Heather Duke","La eterna segunda al mando. Silenciosa y resentida, espera pacientemente su oportunidad para tomar el trono."],
+["Heather McNamara","La porrista dulce y aparentemente perfecta, cuya sonrisa esconde una profunda inseguridad y presión."],
+["Martha Dunnstock","La mejor amiga de la infancia de Veronica. Optimista, leal y de gran corazón en un entorno hostil."],
+["Kurt Kelly & Ram Sweeney","Los reyes del equipo de fútbol americano; arrogantes, ruidosos y convencidos de que el mundo les pertenece."]];
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+const user='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg>';
+cast.forEach((c,i)=>{
+ track.insertAdjacentHTML('beforeend',`<article class="card" data-i="${i}"><div class="ph">${user}<span class="soon">PRÓXIMAMENTE</span></div><h3>${c[0]}</h3><p>${c[1]}</p></article>`);
+ dots.insertAdjacentHTML('beforeend','<i></i>');
+});
+const cards=[...track.children],ds=[...dots.children],view=track.parentElement;
+let cur=2;
+function go(n){
+ cur=(n+cast.length)%cast.length;
+ const c=cards[cur];
+ track.style.transform=`translateX(${view.clientWidth/2-(c.offsetLeft+c.offsetWidth/2)}px)`;
+ cards.forEach((e,i)=>e.classList.toggle('on',i===cur));
+ ds.forEach((e,i)=>e.classList.toggle('on',i===cur));
+}
+document.querySelector('.prev').onclick=()=>go(cur-1);
+document.querySelector('.next').onclick=()=>go(cur+1);
+cards.forEach((c,i)=>c.onclick=()=>go(i));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+let sx=null;
+view.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+view.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));sx=null});
+view.addEventListener('mousedown',e=>sx=e.clientX);
+window.addEventListener('mouseup',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));sx=null});
+window.addEventListener('resize',()=>go(cur));
+window.addEventListener('load',()=>go(cur));
+go(cur);
+
+function carousel(root,items,start){
+ const tr=root.querySelector('.track'),dt=root.querySelector('.dots'),vw=root.querySelector('.view');
+ items.forEach(c=>{tr.insertAdjacentHTML('beforeend',`<article class="card"><div class="ph">${user}<span class="soon">PRÓXIMAMENTE</span></div><h3>${c[0]}</h3><p>${c[1]}</p></article>`);dt.insertAdjacentHTML('beforeend','<i></i>')});
+ const cs=[...tr.children],dd=[...dt.children];let n=start,sx=null;
+ function g(k){n=(k+cs.length)%cs.length;const c=cs[n];tr.style.transform=`translateX(${vw.clientWidth/2-(c.offsetLeft+c.offsetWidth/2)}px)`;cs.forEach((e,i)=>e.classList.toggle('on',i===n));dd.forEach((e,i)=>e.classList.toggle('on',i===n))}
+ root.querySelector('.prev').onclick=()=>g(n-1);
+ root.querySelector('.next').onclick=()=>g(n+1);
+ cs.forEach((c,i)=>c.onclick=()=>g(i));
+ vw.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+ vw.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)g(n+(d<0?1:-1));sx=null});
+ vw.addEventListener('mousedown',e=>sx=e.clientX);
+ window.addEventListener('mouseup',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>60)g(n+(d<0?1:-1));sx=null});
+ window.addEventListener('resize',()=>g(n));
+ window.addEventListener('load',()=>g(n));
+ g(n);
+}
+carousel(document.getElementById('staffCar'),[
+["Dirección General","Guía la visión completa del musical y une a todo el equipo en escena y fuera de ella."],
+["Dirección Musical","Dirige a la banda y a las voces para que cada número suene tan rebelde como en Westerburg."],
+["Coreografía","Diseña los movimientos que dan energía y personalidad a cada canción."],
+["Producción","Coordina tiempos, presupuesto y logística para llevar el estreno de 2028 a buen puerto."],
+["Vestuario","Crea los looks ochenteros, desde el rojo de Heather Chandler hasta el uniforme de Westerburg."],
+["Escenografía","Construye el mundo de la preparatoria, con casilleros, pasillos y secretos."],
+["Luces y Sonido","Dan atmósfera dramática a cada escena y hacen que cada nota llegue al público."]
+],2);
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.500-8 11-8 11z"/></svg>';
+const chat='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L3 21l1.800-5.500A8 8 0 1 1 21 12z"/></svg>';
+document.getElementById('posts').innerHTML=[1,2,3].map(()=>`<div class="post"><div class="img"></div><div class="bar">${heart}${chat}</div><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><div class="lock"><div><b>PRÓXIMAMENTE</b><span>Aquí compartiremos nuestros avances, ensayos y detrás de cámaras</span></div></div></div>`).join('');
+</script>
+</body>
+</html>
